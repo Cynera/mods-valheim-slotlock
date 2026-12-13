@@ -10,7 +10,7 @@ namespace SlotLock
         private const string IconResource = "SlotLock.Assets.lock.png";
         private static Sprite _lockSprite;
 
-        private Image _icon;
+        private RectTransform _icon;
         private GameObject _border;
         private Image[] _edges;
 
@@ -44,20 +44,42 @@ namespace SlotLock
             bool showIcon = visible && style == LockOverlayStyle.Icon && _lockSprite != null && element.m_icon != null;
             bool showBorder = visible && !showIcon;
 
-            if (showIcon && _icon == null) _icon = CreateIcon(element.m_icon.rectTransform);
-            if (_icon != null) _icon.enabled = showIcon;
+            if (showIcon) UpdateIconLayout(element.m_icon.rectTransform);
+            if (_icon != null && _icon.gameObject.activeSelf != showIcon) _icon.gameObject.SetActive(showIcon);
 
             if (showBorder && _border == null) CreateBorder();
             if (_border != null && _border.activeSelf != showBorder) _border.SetActive(showBorder);
             if (showBorder) UpdateBorderAppearance();
         }
 
-        private static Image CreateIcon(RectTransform itemIcon)
+        private void UpdateIconLayout(RectTransform itemIcon)
         {
-            var image = new GameObject("SlotLock_Icon", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            if (_icon == null) _icon = CreateIcon();
+
+            // Keep the badge beside the item image so mods that clone the image don't clone the badge.
+            if (_icon.parent != itemIcon.parent)
+            {
+                _icon.SetParent(itemIcon.parent, worldPositionStays: false);
+                _icon.SetSiblingIndex(itemIcon.GetSiblingIndex() + 1);
+            }
+
+            if (_icon.anchorMin != itemIcon.anchorMin) _icon.anchorMin = itemIcon.anchorMin;
+            if (_icon.anchorMax != itemIcon.anchorMax) _icon.anchorMax = itemIcon.anchorMax;
+            if (_icon.pivot != itemIcon.pivot) _icon.pivot = itemIcon.pivot;
+            if (_icon.sizeDelta != itemIcon.sizeDelta) _icon.sizeDelta = itemIcon.sizeDelta;
+            if (_icon.anchoredPosition3D != itemIcon.anchoredPosition3D) _icon.anchoredPosition3D = itemIcon.anchoredPosition3D;
+            if (_icon.localRotation != itemIcon.localRotation) _icon.localRotation = itemIcon.localRotation;
+            if (_icon.localScale != itemIcon.localScale) _icon.localScale = itemIcon.localScale;
+        }
+
+        private static RectTransform CreateIcon()
+        {
+            var root = new GameObject("SlotLock_Icon", typeof(RectTransform), typeof(LayoutElement));
+            root.GetComponent<LayoutElement>().ignoreLayout = true;
+
+            var image = new GameObject("Padlock", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
             RectTransform rect = image.rectTransform;
-            // Anchor to the item art so the badge follows inventory layouts and UI scaling.
-            rect.SetParent(itemIcon, worldPositionStays: false);
+            rect.SetParent(root.transform, worldPositionStays: false);
             rect.anchorMin = new Vector2(0.52f, 0.16f);
             rect.anchorMax = new Vector2(0.92f, 0.73f);
             rect.offsetMin = Vector2.zero;
@@ -65,7 +87,7 @@ namespace SlotLock
             image.sprite = _lockSprite;
             image.preserveAspect = true;
             image.raycastTarget = false;
-            return image;
+            return (RectTransform)root.transform;
         }
 
         private void CreateBorder()
