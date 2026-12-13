@@ -3,12 +3,19 @@ using UnityEngine;
 
 namespace SlotLock
 {
+    internal enum LockOverlayStyle
+    {
+        Icon,
+        Border
+    }
+
     /// <summary>All user-facing settings. Locked slots themselves live in LockedSlots,
     /// because they are per-character rather than per-profile.</summary>
     internal static class ModConfig
     {
         internal static ConfigEntry<KeyCode> ToggleModifier;
         internal static ConfigEntry<bool> ShowOverlay;
+        internal static ConfigEntry<LockOverlayStyle> OverlayStyle;
         internal static ConfigEntry<Color> OverlayColor;
         internal static ConfigEntry<bool> ProtectHotbarRow;
         internal static ConfigEntry<float> OverlayThickness;
@@ -26,15 +33,19 @@ namespace SlotLock
 
             ShowOverlay = cfg.Bind(
                 "3 - Appearance", "ShowOverlay", true,
-                "Draw a coloured frame over locked slots.");
+                "Show the lock indicator on locked inventory slots.");
+
+            OverlayStyle = cfg.Bind(
+                "3 - Appearance", "OverlayStyle", LockOverlayStyle.Icon,
+                "Show a padlock badge (Icon) or a coloured frame (Border). Requires ShowOverlay.");
 
             OverlayColor = cfg.Bind(
                 "3 - Appearance", "OverlayColor", new Color(1f, 0.78f, 0.23f, 0.85f),
-                "Colour of that frame.");
+                "Colour of the Border overlay.");
 
             OverlayThickness = cfg.Bind(
                 "3 - Appearance", "OverlayThickness", 3f,
-                new ConfigDescription("Thickness of that frame, in pixels.",
+                new ConfigDescription("Thickness of the Border overlay, in pixels.",
                     new AcceptableValueRange<float>(1f, 10f)));
 
             VerboseLogging = cfg.Bind(
