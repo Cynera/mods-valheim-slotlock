@@ -7,8 +7,8 @@ still get to mash the stack button on every chest in the base.
 
 ## Usage
 
-**Hold `Left Alt` and left-click a slot** to lock or unlock it. Locked slots get a gold
-frame. That's the whole mod.
+**Hold `Left Alt` and left-click a slot** to lock or unlock it. A gold padlock appears
+over the lower-right of the item icon, or in the same spot on an empty locked slot.
 
 Locked slots are ignored by:
 
@@ -42,8 +42,10 @@ alternative that stays out of ValheimPlus' way.
 | --- | --- | --- |
 | `ToggleModifier` | `LeftAlt` | Hold this and left-click a slot to lock it |
 | `ProtectHotbarRow` | `false` | Treat the entire hotbar row as locked |
-| `ShowOverlay` | `true` | Draw the frame on locked slots |
-| `OverlayColor` | gold | Colour of that frame |
+| `ShowOverlay` | `true` | Show the lock indicator on locked slots |
+| `OverlayStyle` | `Icon` | Use the padlock badge (`Icon`) or the original frame (`Border`) |
+| `OverlayColor` | gold | Colour of the `Border` overlay |
+| `OverlayThickness` | `3` | Thickness of the `Border` overlay in pixels |
 | `VerboseLogging` | `false` | Log each withheld item |
 
 Which slots you locked is saved per character, in
@@ -59,7 +61,7 @@ the GUID.
 
 ## Known limitations
 
-- The lock frame shows in the inventory screen, not on the on-screen hotbar HUD.
+- Lock indicators appear only in the inventory screen.
 - Locks are per character, not per world.
 
 ## Source

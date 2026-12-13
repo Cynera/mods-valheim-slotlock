@@ -21,6 +21,7 @@ namespace SlotLock
             ModConfig.Bind(Config);
 
             VerifyPatchTargets();
+            SlotIndicator.LoadIcon();
 
             _harmony = new Harmony(PluginInfo.Guid);
             _harmony.PatchAll(typeof(SlotLockPlugin).Assembly);

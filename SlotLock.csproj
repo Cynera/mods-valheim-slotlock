@@ -33,6 +33,7 @@
 
   <ItemGroup>
     <Compile Include="src\**\*.cs" />
+    <EmbeddedResource Include="src\Assets\lock.png" LogicalName="SlotLock.Assets.lock.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -48,6 +49,7 @@
     <Reference Include="assembly_guiutils">     <HintPath>$(ManagedDir)\assembly_guiutils.dll</HintPath>     <Private>false</Private></Reference>
     <Reference Include="UnityEngine">           <HintPath>$(ManagedDir)\UnityEngine.dll</HintPath>           <Private>false</Private></Reference>
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(ManagedDir)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.UI">        <HintPath>$(ManagedDir)\UnityEngine.UI.dll</HintPath>        <Private>false</Private></Reference>
     <Reference Include="UnityEngine.UIModule">  <HintPath>$(ManagedDir)\UnityEngine.UIModule.dll</HintPath>  <Private>false</Private></Reference>
     <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(ManagedDir)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
