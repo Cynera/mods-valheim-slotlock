@@ -3,8 +3,7 @@ using UnityEngine;
 
 namespace SlotLock
 {
-    /// <summary>All user-facing settings. Locked slots themselves live in LockedSlots,
-    /// because they are per-character rather than per-profile.</summary>
+    /// <summary>All user-facing settings. Manual locks are saved with the items.</summary>
     internal static class ModConfig
     {
         internal static ConfigEntry<KeyCode> ToggleModifier;
@@ -18,15 +17,15 @@ namespace SlotLock
         {
             ToggleModifier = cfg.Bind(
                 "1 - Controls", "ToggleModifier", KeyCode.LeftAlt,
-                "Hold this key and left-click an inventory slot to lock or unlock it.");
+                "Hold this key and left-click an inventory item to lock or unlock it.");
 
             ProtectHotbarRow = cfg.Bind(
                 "2 - Behaviour", "ProtectHotbarRow", false,
-                "Treat the whole hotbar (the top row of your inventory) as locked, on top of any slots you lock by hand.");
+                "Protect items while they are in the hotbar row, in addition to any items locked by hand.");
 
             ShowOverlay = cfg.Bind(
                 "3 - Appearance", "ShowOverlay", true,
-                "Draw a coloured frame over locked slots.");
+                "Draw a coloured frame around protected inventory items.");
 
             OverlayColor = cfg.Bind(
                 "3 - Appearance", "OverlayColor", new Color(1f, 0.78f, 0.23f, 0.85f),

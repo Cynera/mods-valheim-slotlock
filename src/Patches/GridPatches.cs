@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace SlotLock.Patches
 {
-    /// <summary>Modifier + left-click on one of your own slots toggles its lock.</summary>
+    /// <summary>Modifier + left-click on one of your own items toggles its lock.</summary>
     [HarmonyPatch(typeof(InventoryGrid), "OnLeftDown")]
     internal static class InventoryGrid_OnLeftDown_Patch
     {
@@ -15,17 +15,21 @@ namespace SlotLock.Patches
 
             Player player = Player.m_localPlayer;
             if (player == null) return true;
-            if (!ReferenceEquals(__instance.GetInventory(), player.GetInventory())) return true;
+            Inventory inventory = __instance.GetInventory();
+            if (!ReferenceEquals(inventory, player.GetInventory())) return true;
 
             InventoryElement element = clickHandler.GetComponent<InventoryElement>();
             if (element == null) return true;
 
-            LockedSlots.Toggle(element.Position);
+            ItemDrop.ItemData item = inventory.GetItemAt(element.Position.x, element.Position.y);
+            if (item == null) return true;
+
+            ItemLocks.Toggle(item);
             return false; // swallow the click so we don't also pick the item up
         }
     }
 
-    /// <summary>Draws a border around locked slots. Runs after the grid has laid itself out.</summary>
+    /// <summary>Draws a border around protected items after the grid has laid itself out.</summary>
     [HarmonyPatch(typeof(InventoryGrid), "UpdateGui")]
     internal static class InventoryGrid_UpdateGui_Patch
     {
@@ -37,9 +41,11 @@ namespace SlotLock.Patches
         {
             Player player = Player.m_localPlayer;
             if (player == null) return;
-            if (!ReferenceEquals(__instance.GetInventory(), player.GetInventory())) return;
+            Inventory inventory = __instance.GetInventory();
+            if (!ReferenceEquals(inventory, player.GetInventory())) return;
 
             bool show = ModConfig.ShowOverlay.Value;
+            bool protectHotbarRow = ModConfig.ProtectHotbarRow.Value;
             Color color = ModConfig.OverlayColor.Value;
             int attached = 0;
 
@@ -49,9 +55,10 @@ namespace SlotLock.Patches
                 if (overlay == null) continue;
                 attached++;
 
-                bool locked = show && LockedSlots.IsLocked(element.Position);
-                if (overlay.activeSelf != locked) overlay.SetActive(locked);
-                if (!locked) continue;
+                bool visible = show && element.m_used &&
+                    ItemLocks.IsProtected(inventory.GetItemAt(element.Position.x, element.Position.y), protectHotbarRow);
+                if (overlay.activeSelf != visible) overlay.SetActive(visible);
+                if (!visible) continue;
 
                 foreach (Image edge in overlay.GetComponentsInChildren<Image>(includeInactive: true))
                 {

@@ -56,15 +56,14 @@ namespace SlotLock.Patches
             // Only ever touch the local player's own inventory. Chest-to-chest or
             // other-player transfers are none of our business.
             if (!ReferenceEquals(fromInventory, player.GetInventory())) return;
-            if (LockedSlots.Empty) return;
-
+            bool protectHotbarRow = ModConfig.ProtectHotbarRow.Value;
             List<ItemDrop.ItemData> live = fromInventory.GetAllItems();
             List<ItemDrop.ItemData> withheld = null;
 
             for (int i = live.Count - 1; i >= 0; i--)
             {
                 ItemDrop.ItemData item = live[i];
-                if (item == null || !LockedSlots.IsLocked(item.m_gridPos)) continue;
+                if (!ItemLocks.IsProtected(item, protectHotbarRow)) continue;
 
                 if (withheld == null) withheld = new List<ItemDrop.ItemData>();
                 withheld.Add(item);
@@ -75,7 +74,7 @@ namespace SlotLock.Patches
 
             if (withheld != null && ModConfig.VerboseLogging.Value)
             {
-                SlotLockPlugin.Log.LogInfo("Withheld " + withheld.Count + " item(s) in locked slots from a quick-stack.");
+                SlotLockPlugin.Log.LogInfo("Withheld " + withheld.Count + " protected item stack(s) from a quick-stack.");
             }
         }
 
