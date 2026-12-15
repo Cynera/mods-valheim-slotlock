@@ -1,28 +1,33 @@
 # SlotLock
 
-Lock individual inventory slots so **Stack Items** never puts them in a chest.
+Lock individual inventory items so **Stack Items** never puts them in a chest.
 
 You keep your pickaxe, hammer, food and portal wood exactly where you put them, and
 still get to mash the stack button on every chest in the base.
 
 ## Usage
 
-**Hold `Left Alt` and left-click a slot** to lock or unlock it. Locked slots get a gold
-frame. That's the whole mod.
+**Hold `Left Alt` and left-click an item** to lock or unlock it. Locked items get a
+gold frame. The lock follows the item when you move or
+upgrade it and is saved with the item when you log out, store it in a chest, or drop it.
 
-Locked slots are ignored by:
+Splitting a locked stack keeps both parts locked. If either stack is locked when you
+merge them, the combined stack is locked.
+
+Protected items are ignored by:
 
 - the **Stack Items** button in the chest window
 - the **hover-a-chest and press the stack key** shortcut
 - **ValheimPlus AutoStack**, including its sweep across every nearby chest
 
-Everything else still works normally — you can drag items out of a locked slot by hand,
+Everything else still works normally — you can move locked items by hand,
 equip them, drop them, and Take All is unaffected.
 
 ## Compatibility
 
 Client-side only. **It does not need to be installed on the server**, and it does not
-need to match between players — lock whichever slots you like, your friends lock theirs.
+need to match between players. Item locks are stored in Valheim's item data and carry
+over if another player with SlotLock takes the item.
 
 Tested alongside ValheimPlus 0.10.1.1 with `[AutoStack] enabled = true`.
 
@@ -40,14 +45,16 @@ alternative that stays out of ValheimPlus' way.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `ToggleModifier` | `LeftAlt` | Hold this and left-click a slot to lock it |
-| `ProtectHotbarRow` | `false` | Treat the entire hotbar row as locked |
-| `ShowOverlay` | `true` | Draw the frame on locked slots |
+| `ToggleModifier` | `LeftAlt` | Hold this and left-click an item to lock it |
+| `ProtectHotbarRow` | `false` | Protect items while they are in the hotbar row |
+| `ShowOverlay` | `true` | Draw the frame on protected inventory items |
 | `OverlayColor` | gold | Colour of that frame |
 | `VerboseLogging` | `false` | Log each withheld item |
 
-Which slots you locked is saved per character, in
-`BepInEx/config/SlotLock/<character>_<id>.txt`. Deleting that file clears your locks.
+### Upgrading from slot locks
+
+On your first load with item locks, any items currently in your previously locked
+slots are marked. Empty slots are skipped. The old slot file is kept for rollback.
 
 ### Upgrading from 1.0.0
 
@@ -59,8 +66,7 @@ the GUID.
 
 ## Known limitations
 
-- The lock frame shows in the inventory screen, not on the on-screen hotbar HUD.
-- Locks are per character, not per world.
+- Lock frames appear in your player inventory.
 
 ## Source
 
